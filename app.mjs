@@ -360,38 +360,9 @@ function gradeChip(entry){
   return '<span class="grade-chip grade-'+d.key+'"><i>'+d.mark+'</i>'+esc(d.title)+(d.estimated?' · estimate':'')+'</span>'
 }
 
-function startPromotion(piece,id,preview=false){
-  const reduced=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  clearPromotionAftermath(board)
-  const result=(!reduced&&localFilm(document.body))||playPromotion(document.body,piece,{art:(t,c)=>pieceArt(t,c,catalog()),label,preview,reduced,board,size:boardSize(game),view:game.view})
-  if(!result)return false
-  promotionActive=result.scene
-  if(!preview)lastPromotion=id
-  finaleUntil=Date.now()+result.duration
-  lockPresentation(result.duration+100)
-  if(prefs.sound&&!result.video)playPromotionSound(reduced)
-  clearTimeout(promotionTimer)
-  promotionTimer=setTimeout(()=>{
-    result.scene.remove()
-    if(promotionActive!==result.scene)return
-    promotionActive=null
-    if(!reduced&&(preview||game.logs.at(-1)?.id===id))startPromotionAftermath(board,piece,{size:boardSize(game),view:game.view})
-    if(!preview&&game.logs.at(-1)?.id===id){
-      // Promotion itself is the complete move cinematic; only a terminal mate gets its separate finisher.
-      if(!isMate(game.result))lastFinale=id
-      maybeFinale(game.logs.at(-1))
-      if(game.result)showResultAfterFinale()
-      else if(game.duel&&duelRunning)scheduleDuel()
-      else if(!game.duel&&game.pending&&!engine)scheduleBot()
-    }
-  },result.duration)
-  return true
-}
+function startPromotion(){return false}
 function maybeFinale(entry=game.logs.at(-1)){
   if(!entry?.id||promotionActive)return
-  if(entry.fx?.promoted&&lastPromotion!==entry.id&&prefs.effects&&prefs.cinematic){
-    if(startPromotion(entry.fx.promoted,entry.id))return
-  }
   if(lastFinale===entry.id)return
   const grade=displayGrade(entry),mate=isMate(game.result)
   if(!canPlayFinale(entry,grade,game.result,prefs))return
@@ -1629,7 +1600,6 @@ document.onkeydown = (e) => {
 }
 decorate()
 initMusic($('music-panel'))
-initLocalFilm()
 initReferenceArt($('reference-panel'))
 $('preview-brilliant').onclick=()=>previewFinale(false)
 $('preview-great').onclick=()=>previewFinale(false,true)
