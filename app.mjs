@@ -3,7 +3,7 @@ import {initReferenceArt} from './reference-art.mjs?v=cinema-39'
 import { promotedPiece, playPromotion, startPromotionAftermath, clearPromotionAftermath, syncPromotionAftermath } from './promotion.mjs?v=cinema-40'
 import { initMusic } from './music.mjs?v=music-40'
 import { actionHold, delayForPresentation, extendPresentation, preparedRatingMatches } from './presentation.mjs?v=tempo-28'
-import { isMate, isBrilliant, isGreat, canPlayFinale, playFinale } from './finale.mjs?v=cinema-50'
+import { isMate, isBrilliant, isGreat, canPlayFinale, playFinale } from './finale.mjs?v=cinema-51'
 import { paintEditPaths, clearEditPaths, burstEdit, editPaths, syncBadgeTint, tacticalTrails, geometryAttack } from './editfx.mjs?v=impact-41'
 import { describeEffect, effectDuration, unlockSound, playEffectSound, renderEffects, playFinaleSound, playPromotionSound } from './effects.mjs?v=cinema-39'
 import { icon, names, abilities, powers, originals, pieceArt, pieceAbilities, movementDescription, passiveAbilities, areaAbilities, escapeHtml as esc } from './ui.mjs?v=boss-11'
@@ -1601,7 +1601,7 @@ document.onkeydown = (e) => {
 decorate()
 initMusic($('music-panel'))
 initReferenceArt($('reference-panel'))
-$('preview-brilliant').onclick=()=>previewFinale(false)
+$('preview-brilliant')?.remove()
 $('preview-great').onclick=()=>previewFinale(false,true)
 $('preview-mate').onclick=()=>previewFinale(true,false,$('preview-finisher-piece').value)
 document.querySelectorAll('[data-preview-promotion]').forEach(b=>b.onclick=()=>previewPromotion(b.dataset.previewPromotion))
