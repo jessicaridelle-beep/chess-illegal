@@ -5,7 +5,7 @@ export const LAND_MS=1700,SHATTER_MS=2350
 export const isMate=result=>!!result?.winner&&['Checkmate','Sandbox checkmate'].includes(result.reason)
 export const isBrilliant=grade=>['brilliant','illegalBrilliant'].includes(grade?.key)
 export const isGreat=grade=>['great','illegalGreat'].includes(grade?.key)
-export const canPlayFinale=(entry,grade,result,prefs)=>!!entry?.id&&prefs.effects&&prefs.cinematic&&(isMate(result)||isBrilliant(grade)||isGreat(grade))
+export const canPlayFinale=(entry,grade,result,prefs)=>!!entry?.id&&prefs.effects&&prefs.cinematic&&(isMate(result)||isGreat(grade))
 export function defeatedRoyals(state){
   if(!isMate(state.result))return []
   return Object.entries(state.b).filter(([,p])=>p.c!==state.result.winner&&(p.t==='k'||p.t==='godking'||p.royal)).map(([sq,p])=>({sq,t:p.t,c:p.c}))
@@ -128,7 +128,7 @@ function liveGrade(board,state,entry,grade,{size,view,art,paths}){
 }
 export function playFinale(board,state,entry,grade,{size,view,art,attack,paths,preview=false}){
   const mate=isMate(state.result),brilliant=isBrilliant(grade),great=isGreat(grade)
-  if((!mate&&!brilliant&&!great)||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return 0
+  if((!mate&&!great)||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return 0
   board.querySelector('.finale-layer')?.remove()
   if(!mate)return liveGrade(board,state,entry,grade,{size,view,art,paths})
   const winner=mate?state.result.winner:entry.actor
