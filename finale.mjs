@@ -122,6 +122,7 @@ function liveGrade(board,state,entry,grade,{size,view,art,paths}){
  if(flight){const flyer=node('div','live-grade-flyer',camera);flyer.innerHTML=art(mover.t,mover.c);vars(flyer,{'--dx':((start.x-point.x)*size)+'%','--dy':((start.y-point.y)*size)+'%'});}const impact=node('div','live-grade-impact',camera);for(let i=0;i<2;i++)node('span','live-grade-halo',impact);for(let i=0;i<24;i++){const chip=node('i','live-grade-fragment',impact),angle=i*2.399963;vars(chip,{'--cx':Math.cos(angle)*(45+i%5*15)+'px','--cy':Math.sin(angle)*(45+i%5*15)+'px','--spin':(i*53)+'deg','--delay':(i%4*30)+'ms'})}
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('class','live-grade-lines');
  for(const link of (paths?.links||[]).filter(l=>l.kind==='threat').slice(0,3)){const p=scenePoint(link.from,size,view),q=scenePoint(link.to,size,view);if(!p||!q)continue;const line=document.createElementNS(ns,'path');line.setAttribute('d','M '+p.x+' '+p.y+' L '+q.x+' '+q.y);line.setAttribute('pathLength','1');svg.append(line)}camera.append(svg);
+ if(flight){const trail=document.createElementNS(ns,'path');trail.setAttribute('class','edit-flight-streak');trail.setAttribute('d',`M ${start.x} ${start.y} Q ${(start.x+point.x)/2} ${Math.min(start.y,point.y)-12} ${point.x} ${point.y}`);trail.setAttribute('pathLength','1');svg.prepend(trail)}
  const flash=node('div','live-grade-flash',layer);node('div','live-grade-vignette',layer);
  setTimeout(()=>layer.remove(),duration);return duration
 }
